@@ -956,7 +956,7 @@
                 }
             });
 
-            update3DScene(0);
+            update3DScene(currentIndex);
         }
 
         function createParticleScene() {
@@ -1070,8 +1070,15 @@
         // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
         // 7. ИНИЦИЈАЛИЗАЦИЈА
         // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-        renderItem(0);
+        function sectionIndexFromHash() {
+            const sectionId = window.location.hash.slice(1);
+            const index = ITEMS.findIndex(item => item.id === sectionId);
+            return index >= 0 ? index : 0;
+        }
+
+        renderItem(sectionIndexFromHash());
         init3D();
+        window.addEventListener('hashchange', () => renderItem(sectionIndexFromHash()));
 
         console.log('📖 Куранот и Вселената – 3D книга со сите поглавја');
         console.log('🗂️ Навигација: стрелки или клик на тема');
